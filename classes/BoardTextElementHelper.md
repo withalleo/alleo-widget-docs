@@ -17,23 +17,23 @@ Essential for widgets that need to process or generate text content from board o
 
 ```typescript
 // Check if object supports text operations
-const obj = BoardObjectHelper.getBoardObjectById(objectId);
+const obj = BoardObjectHelper.getBoardObjectById(objectId)
 if (BoardTextElementHelper.isSupported(obj)) {
-  // Get text content
-  const texts = await BoardTextElementHelper.getTextContent(obj, {
-    format: TextInputFormat.Text,
-  });
-  console.log("Text:", texts.join("\n"));
+    // Get text content
+    const texts = await BoardTextElementHelper.getTextContent(obj, {
+        format: TextInputFormat.Text,
+    })
+    console.log('Text:', texts.join('\n'))
 
-  // Set text content
-  await BoardTextElementHelper.setTextContent(obj, ["New content"], {
-    format: TextInputFormat.Text,
-    append: false,
-  });
+    // Set text content
+    await BoardTextElementHelper.setTextContent(obj, ['New content'], {
+        format: TextInputFormat.Text,
+        append: false,
+    })
 }
 
 // Extract text from container and all children
-const containerText = await BoardTextElementHelper.getTextContent(containerObj);
+const containerText = await BoardTextElementHelper.getTextContent(containerObj)
 ```
 
 ## Constructors
@@ -113,7 +113,8 @@ True if text operations are supported, false otherwise.
 static setTextContent(
    object: RealIBoardObject,
    text: string[],
-options?: SetTextContentOptions): Promise<void>;
+   options?: SetTextContentOptions
+): Promise<void>;
 ```
 
 Sets the text content of a board object.
@@ -133,3 +134,29 @@ Sets the text content of a board object.
 #### Throws
 
 Will throw an error if the object type is unsupported for writing text content.
+
+---
+
+### subscribeToTextChanges()
+
+```ts
+static subscribeToTextChanges(object: RealIBoardObject, callback: () => void): () => void;
+```
+
+Listens for text edits on the underlying Fabric object.
+
+For a container, also listens to every object inside it, and checks every 2 seconds whether objects were added,
+removed, or reordered; such a change also calls the callback.
+
+#### Parameters
+
+| Parameter  | Type                                                    | Description                           |
+| ---------- | ------------------------------------------------------- | ------------------------------------- |
+| `object`   | [`RealIBoardObject`](../interfaces/RealIBoardObject.md) | Linked board object.                  |
+| `callback` | () => `void`                                            | Function to call for each edit event. |
+
+#### Returns
+
+A function that removes the listeners, or undefined if the object cannot be observed.
+
+() => `void`

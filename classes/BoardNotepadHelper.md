@@ -17,21 +17,21 @@ integrate with or manipulate notepad content programmatically.
 
 ```typescript
 // Get notepad from board
-const notepadObj = BoardObjectHelper.getBoardObjectById(notepadId);
+const notepadObj = BoardObjectHelper.getBoardObjectById(notepadId)
 
 // Check if object is a notepad
 if (BoardNotepadHelper.isNotepad(notepadObj)) {
-  const notepadHelper = new BoardNotepadHelper(notepadObj);
+    const notepadHelper = new BoardNotepadHelper(notepadObj)
 
-  // Read content
-  const text = await notepadHelper.getText();
-  console.log("Notepad content:", text);
+    // Read content
+    const text = await notepadHelper.getText()
+    console.log('Notepad content:', text)
 
-  // Write content
-  await notepadHelper.setText("New content", TextInputFormat.Markdown);
+    // Write content
+    await notepadHelper.setText('New content', TextInputFormat.Markdown)
 
-  // Get notepad label
-  const label = BoardNotepadHelper.getNotepadLabel(notepadObj);
+    // Get notepad label
+    const label = BoardNotepadHelper.getNotepadLabel(notepadObj)
 }
 ```
 
@@ -45,9 +45,6 @@ new BoardNotepadHelper(notepad: RealIBoardObject): BoardNotepadHelper;
 
 Creates a BoardNotepadHelper instance for manipulating a specific notepad.
 
-Initializes the helper with references to the notepad's collaborative editing
-infrastructure. Requires a widget with DOM access.
-
 #### Parameters
 
 | Parameter | Type                                                    | Description                                              |
@@ -60,14 +57,14 @@ infrastructure. Requires a widget with DOM access.
 
 #### Throws
 
-Throws if widget doesn't have DOM or notepad object is invalid.
+Throws if the notepad object is missing.
 
 ## Properties
 
 ### notepad
 
 ```ts
-notepad: RealIBoardObject;
+notepad: RealIBoardObject
 ```
 
 The board object representing the collaborative notepad.

@@ -8,9 +8,10 @@
 
 ```ts
 type SetTextContentOptions = {
-  append?: boolean;
-  format?: Html | Text | Markdown;
-};
+    append?: boolean
+    format?: Html | Text | Markdown
+    lineSeparator?: string
+}
 ```
 
 Options for setting text content.
@@ -20,7 +21,7 @@ Options for setting text content.
 ### append?
 
 ```ts
-optional append?: boolean;
+append?: boolean;
 ```
 
 ---
@@ -28,8 +29,18 @@ optional append?: boolean;
 ### format?
 
 ```ts
-optional format?:
+format?:
   | Html
   | Text
   | Markdown;
 ```
+
+---
+
+### lineSeparator?
+
+```ts
+lineSeparator?: string;
+```
+
+Separator used to join lines in text labels and value widgets. Defaults to a space.
