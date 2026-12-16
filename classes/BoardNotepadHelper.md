@@ -45,9 +45,6 @@ new BoardNotepadHelper(notepad: RealIBoardObject): BoardNotepadHelper;
 
 Creates a BoardNotepadHelper instance for manipulating a specific notepad.
 
-Initializes the helper with references to the notepad's collaborative editing
-infrastructure. Requires a widget with DOM access.
-
 #### Parameters
 
 | Parameter | Type                                                    | Description                                              |
@@ -60,7 +57,7 @@ infrastructure. Requires a widget with DOM access.
 
 #### Throws
 
-Throws if widget doesn't have DOM or notepad object is invalid.
+Throws if the notepad object is missing.
 
 ## Properties
 

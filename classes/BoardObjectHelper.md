@@ -687,16 +687,16 @@ The name of the board object type. (eg. Sticky Note, Notepad, Widget, Image, etc
 ### getWidgetFlags()
 
 ```ts
-static getWidgetFlags(object: RealIBoardObject): Record<WidgetFlag, boolean>;
+static getWidgetFlags(object: IBoardObject | RealIBoardObject): Record<WidgetFlag, boolean>;
 ```
 
 Retrieves the widget flags of a board object.
 
 #### Parameters
 
-| Parameter | Type                                                    | Description |
-| --------- | ------------------------------------------------------- | ----------- |
-| `object`  | [`RealIBoardObject`](../interfaces/RealIBoardObject.md) | -           |
+| Parameter | Type                                                                      | Description |
+| --------- | ------------------------------------------------------------------------- | ----------- |
+| `object`  | `IBoardObject` \| [`RealIBoardObject`](../interfaces/RealIBoardObject.md) | -           |
 
 #### Returns
 
@@ -853,20 +853,46 @@ Will throw an error if the user does not have edit permissions.
 
 ---
 
+### setWidgetFlags()
+
+```ts
+static setWidgetFlags(object: IBoardObject | RealIBoardObject, flags: Record<WidgetFlag, boolean>): void;
+```
+
+Sets the widget flags of a board object.
+
+#### Parameters
+
+| Parameter | Type                                                                      | Description                                                                                            |
+| --------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `object`  | `IBoardObject` \| [`RealIBoardObject`](../interfaces/RealIBoardObject.md) | -                                                                                                      |
+| `flags`   | `Record`\<[`WidgetFlag`](../type-aliases/WidgetFlag.md), `boolean`\>      | {Record<WidgetFlag, boolean>} A record of widget flags and their boolean values (only modifies these). |
+
+#### Returns
+
+`void`
+
+---
+
 ### triggerActionEffect()
 
 ```ts
-static triggerActionEffect(object: RealIBoardObject, effectId: string): Promise<void>;
+static triggerActionEffect(
+   object: RealIBoardObject,
+   effectId: string,
+   parameters?: Record<string | number, any>
+): Promise<void>;
 ```
 
 Triggers an action effect of a board object.
 
 #### Parameters
 
-| Parameter  | Type                                                    | Description                             |
-| ---------- | ------------------------------------------------------- | --------------------------------------- |
-| `object`   | [`RealIBoardObject`](../interfaces/RealIBoardObject.md) | The board object.                       |
-| `effectId` | `string`                                                | The id of the action effect to trigger. |
+| Parameter     | Type                                                    | Description                             |
+| ------------- | ------------------------------------------------------- | --------------------------------------- |
+| `object`      | [`RealIBoardObject`](../interfaces/RealIBoardObject.md) | The board object.                       |
+| `effectId`    | `string`                                                | The id of the action effect to trigger. |
+| `parameters?` | `Record`\<`string` \| `number`, `any`\>                 | Optional action flow parameters         |
 
 #### Returns
 

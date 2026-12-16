@@ -112,7 +112,7 @@ The exposed function.
 
 #### Throws
 
-Will throw an error if no DOM is available or if the function is not found.
+Will throw an error if the function is not found.
 
 ---
 
@@ -122,17 +122,13 @@ Will throw an error if no DOM is available or if the function is not found.
 static getRootNode(): HTMLElementWithWidgetReference;
 ```
 
-Retrieves the widget's root HTML node with widget reference capability.
+Retrieves the widget's root node or a hidden reference node for a service widget.
 
 #### Returns
 
 `HTMLElementWithWidgetReference`
 
 The root node element containing widget references.
-
-#### Throws
-
-Throws if the widget doesn't have a DOM (service widgets not supported).
 
 #### Static
 
@@ -178,10 +174,6 @@ Lists all exposed functions of the widget.
 `Record`\<`string`, `AnyFunction`\>
 
 A record of exposed functions.
-
-#### Throws
-
-Will throw an error if no DOM is available.
 
 ---
 

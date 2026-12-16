@@ -10,6 +10,7 @@
 type SetTextContentOptions = {
     append?: boolean
     format?: Html | Text | Markdown
+    lineSeparator?: string
 }
 ```
 
@@ -33,3 +34,13 @@ format?:
   | Text
   | Markdown;
 ```
+
+---
+
+### lineSeparator?
+
+```ts
+lineSeparator?: string;
+```
+
+Separator used to join lines in text labels and value widgets. Defaults to a space.

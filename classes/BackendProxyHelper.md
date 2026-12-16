@@ -371,6 +371,37 @@ set settings(value: Required<BackendConfiguration>): void;
 
 ## Methods
 
+### connectWebSocket()
+
+```ts
+connectWebSocket(url: string, protocols?: string | string[]): Promise<WebSocket>;
+```
+
+Opens an authenticated WebSocket connection through the Alleo secrets proxy.
+
+The proxy adds the secret to the handshake as described by the secret's backend schema
+(`connection: 'WebSocket'`), so the secret never reaches the widget. The token is only used to
+establish the connection; reconnecting after a close requests a fresh one when needed.
+
+#### Parameters
+
+| Parameter    | Type                   | Description                                                                                            |
+| ------------ | ---------------------- | ------------------------------------------------------------------------------------------------------ |
+| `url`        | `string`               | The `wss://` target URL. It must be listed in the `allowedUrls` of a `WebSocket` schema of the secret. |
+| `protocols?` | `string` \| `string`[] | Optional WebSocket sub-protocols.                                                                      |
+
+#### Returns
+
+`Promise`\<`WebSocket`\>
+
+The proxied socket, still in the `CONNECTING` state.
+
+#### Throws
+
+If the authorization token cannot be obtained.
+
+---
+
 ### getStatus()
 
 ```ts
@@ -612,3 +643,31 @@ Forwards an authenticated HTTP request through the Alleo backend proxy.
 #### Returns
 
 `Promise`\<`Response`\>
+
+---
+
+### proxyWebSocket()
+
+```ts
+static proxyWebSocket(
+   url: string,
+   token: string,
+   protocols?: string | string[]
+): WebSocket;
+```
+
+Opens a WebSocket connection through the Alleo secrets proxy.
+
+#### Parameters
+
+| Parameter    | Type                   | Description                                                                            |
+| ------------ | ---------------------- | -------------------------------------------------------------------------------------- |
+| `url`        | `string`               | The `wss://` target URL.                                                               |
+| `token`      | `string`               | The authorization token obtained from [getAuthorizationToken](#getauthorizationtoken). |
+| `protocols?` | `string` \| `string`[] | Optional WebSocket sub-protocols.                                                      |
+
+#### Returns
+
+`WebSocket`
+
+The proxied socket, still in the `CONNECTING` state.

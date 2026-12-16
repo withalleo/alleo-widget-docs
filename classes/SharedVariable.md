@@ -169,7 +169,7 @@ observer.destroy()
 ### append()
 
 ```ts
-static append(variable: string, value: unknown[]): Promise<any>;
+static append<T = unknown>(variable: string, value: T | T[]): Promise<any>;
 ```
 
 Adds items to the end of a shared array. Concurrent appends from several participants are all kept, which
@@ -184,12 +184,18 @@ makes it the right choice for lists like chat messages or votes.
 
 To remove or reorder items, write the whole array with [set](#set).
 
+#### Type Parameters
+
+| Type Parameter                    | Default type | Description         |
+| --------------------------------- | ------------ | ------------------- |
+| <a id="type-parameter-t"></a> `T` | `unknown`    | Optional item type. |
+
 #### Parameters
 
-| Parameter  | Type        | Description                                              |
-| ---------- | ----------- | -------------------------------------------------------- |
-| `variable` | `string`    | The variable name, used as a literal key (no dot paths). |
-| `value`    | `unknown`[] | The items to append.                                     |
+| Parameter  | Type         | Description                                              |
+| ---------- | ------------ | -------------------------------------------------------- |
+| `variable` | `string`     | The variable name, used as a literal key (no dot paths). |
+| `value`    | `T` \| `T`[] | The items to append.                                     |
 
 #### Returns
 
@@ -256,13 +262,19 @@ SharedVariable.get('settings') // undefined
 ### get()
 
 ```ts
-static get(variable: string): any;
+static get<T = any>(variable: string): T;
 ```
 
 Reads a shared variable.
 
 Returns the **live stored instance** for arrays and objects. Don't mutate it: observers aren't notified, and the
 change is saved silently with the next write of any variable. Copy it first, then write the copy back with [set](#set).
+
+#### Type Parameters
+
+| Type Parameter                      | Default type |
+| ----------------------------------- | ------------ |
+| <a id="type-parameter-t-1"></a> `T` | `any`        |
 
 #### Parameters
 
@@ -272,7 +284,7 @@ change is saved silently with the next write of any variable. Copy it first, the
 
 #### Returns
 
-`any`
+`T`
 
 The stored value; `undefined` if never written or deleted, `null` if set to `null`.
 
@@ -295,6 +307,8 @@ SharedVariable.get('settings')?.color // reads color inside settings
 
 ### getMultiple()
 
+#### Call Signature
+
 ```ts
 static getMultiple(variables: string[]): Record<string, any>;
 ```
@@ -303,19 +317,53 @@ Reads several shared variables at once.
 
 Like [get](#get), arrays and objects are the live stored instances: copy before changing them.
 
-#### Parameters
+##### Parameters
 
 | Parameter   | Type       | Description                                              |
 | ----------- | ---------- | -------------------------------------------------------- |
 | `variables` | `string`[] | The variable names, used as literal keys (no dot paths). |
 
-#### Returns
+##### Returns
 
 `Record`\<`string`, `any`\>
 
 An object mapping each name to its value (`undefined` for missing or deleted ones, `null` for ones set to `null`).
 
-#### Example
+##### Example
+
+```typescript
+const { count, title } = SharedVariable.getMultiple(['count', 'title'])
+```
+
+#### Call Signature
+
+```ts
+static getMultiple<S extends Record<string, any>>(variables: SharedVariableKey<S>[]): Partial<S>;
+```
+
+Reads several shared variables at once.
+
+Like [get](#get), arrays and objects are the live stored instances: copy before changing them.
+
+##### Type Parameters
+
+| Type Parameter                                                          | Description                                                             |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| <a id="type-parameter-s"></a> `S` _extends_ `Record`\<`string`, `any`\> | Optional shared-variables shape; checks the names and types the result. |
+
+##### Parameters
+
+| Parameter   | Type                         | Description                                              |
+| ----------- | ---------------------------- | -------------------------------------------------------- |
+| `variables` | `SharedVariableKey`\<`S`\>[] | The variable names, used as literal keys (no dot paths). |
+
+##### Returns
+
+`Partial`\<`S`\>
+
+An object mapping each name to its value (`undefined` for missing or deleted ones, `null` for ones set to `null`).
+
+##### Example
 
 ```typescript
 const { count, title } = SharedVariable.getMultiple(['count', 'title'])
@@ -326,17 +374,23 @@ const { count, title } = SharedVariable.getMultiple(['count', 'title'])
 ### merge()
 
 ```ts
-static merge(variable: string, value: unknown): Promise<any>;
+static merge<T = unknown>(variable: string, value: T extends object ? Partial<T> : T): Promise<any>;
 ```
 
 Merges an object into a shared variable. Arrays are appended to, objects are deep merged (keys can be added or changed, but not removed), anything else is replaced.
 
+#### Type Parameters
+
+| Type Parameter                      | Default type | Description                                                                   |
+| ----------------------------------- | ------------ | ----------------------------------------------------------------------------- |
+| <a id="type-parameter-t-2"></a> `T` | `unknown`    | Optional type of the stored value; `value` is then checked as a `Partial<T>`. |
+
 #### Parameters
 
-| Parameter  | Type      | Description                                                                                                                                                                                                                                         |
-| ---------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `variable` | `string`  | The variable name, used as a literal key (no dot paths).                                                                                                                                                                                            |
-| `value`    | `unknown` | The value to merge: a string, finite number, boolean, valid `Date`, or an array or plain object of these (nested `null` is allowed). A top-level `null` or `undefined` is a no-op (nothing is written); use [delete](#delete) to remove a variable. |
+| Parameter  | Type                                            | Description                                                                                                                                                                                                                                         |
+| ---------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `variable` | `string`                                        | The variable name, used as a literal key (no dot paths).                                                                                                                                                                                            |
+| `value`    | `T` _extends_ `object` ? `Partial`\<`T`\> : `T` | The value to merge: a string, finite number, boolean, valid `Date`, or an array or plain object of these (nested `null` is allowed). A top-level `null` or `undefined` is a no-op (nothing is written); use [delete](#delete) to remove a variable. |
 
 #### Returns
 
@@ -361,7 +415,7 @@ await SharedVariable.merge('settings', { size: 3, font: 'Arial' })
 ### set()
 
 ```ts
-static set(variable: string, value: any): Promise<any>;
+static set<T = any>(variable: string, value: T): Promise<any>;
 ````
 
 Replaces the value of a shared variable: afterwards it holds exactly `value`.
@@ -378,12 +432,18 @@ Good to know:
 - The new value is readable synchronously; the promise resolves (with `undefined`) once the write is sent.
 - Writing back the live instance from [get](#get) after mutating it works, but prefer writing a copy.
 
+#### Type Parameters
+
+| Type Parameter                      | Default type | Description                                     |
+| ----------------------------------- | ------------ | ----------------------------------------------- |
+| <a id="type-parameter-t-3"></a> `T` | `any`        | Optional value type, checks `value` when given. |
+
 #### Parameters
 
 | Parameter  | Type     | Description                                                                                                                       |
 | ---------- | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | `variable` | `string` | The variable name, used as a literal key (no dot paths).                                                                          |
-| `value`    | `any`    | The new value: a string, finite number, boolean, `null`, valid `Date`, or an array or plain object of these; `undefined` deletes. |
+| `value`    | `T`      | The new value: a string, finite number, boolean, `null`, valid `Date`, or an array or plain object of these; `undefined` deletes. |
 
 #### Returns
 
@@ -424,7 +484,7 @@ await SharedVariable.set('settings', null)
 ### setMultiple()
 
 ```ts
-static setMultiple(variables: Record<string, any>, delta?: boolean): Promise<any>;
+static setMultiple<S extends Record<string, any> = Record<string, any>>(variables: SharedVariableNoInfer<Partial<S>>, delta?: boolean): Promise<any>;
 ```
 
 Writes several shared variables in one call: one write, one observer callback, one step against the rate limit.
@@ -438,12 +498,18 @@ With `delta = false`, `undefined` deletes a variable (the key is removed from th
 stored as a value (the key stays). With `delta = true`, `undefined` is ignored and `null` is stored, or appended
 as an item onto an array; nothing can be deleted.
 
+#### Type Parameters
+
+| Type Parameter                                                            | Default type                | Description                                                                   |
+| ------------------------------------------------------------------------- | --------------------------- | ----------------------------------------------------------------------------- |
+| <a id="type-parameter-s-1"></a> `S` _extends_ `Record`\<`string`, `any`\> | `Record`\<`string`, `any`\> | Optional shared-variables shape; checks the names and values. Never inferred. |
+
 #### Parameters
 
-| Parameter   | Type                        | Default value | Description                                                                     |
-| ----------- | --------------------------- | ------------- | ------------------------------------------------------------------------------- |
-| `variables` | `Record`\<`string`, `any`\> | `undefined`   | Object mapping variable names (literal keys, no dot paths) to their new values. |
-| `delta?`    | `boolean`                   | `false`       | `false` to replace (default), `true` to merge.                                  |
+| Parameter   | Type                                        | Default value | Description                                                                     |
+| ----------- | ------------------------------------------- | ------------- | ------------------------------------------------------------------------------- |
+| `variables` | `SharedVariableNoInfer`\<`Partial`\<`S`\>\> | `undefined`   | Object mapping variable names (literal keys, no dot paths) to their new values. |
+| `delta?`    | `boolean`                                   | `false`       | `false` to replace (default), `true` to merge.                                  |
 
 #### Returns
 

@@ -173,7 +173,7 @@ Creates a settings button with the provided label and options.
 
 #### Returns
 
-`FormlyFieldConfig`\<`FormlyFieldProps`\>
+`FormlyFieldConfig`\<[`FormlyFieldProps`](../type-aliases/FormlyFieldProps.md)\>
 
 The configuration for the settings button.
 

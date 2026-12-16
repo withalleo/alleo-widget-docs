@@ -154,7 +154,7 @@ get settingsDialogContent(): FormlyFieldConfig<FormlyFieldProps>[];
 
 ##### Returns
 
-`FormlyFieldConfig`\<`FormlyFieldProps`\>[]
+`FormlyFieldConfig`\<[`FormlyFieldProps`](../type-aliases/FormlyFieldProps.md)\>[]
 
 ## Methods
 

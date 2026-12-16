@@ -134,3 +134,29 @@ Sets the text content of a board object.
 #### Throws
 
 Will throw an error if the object type is unsupported for writing text content.
+
+---
+
+### subscribeToTextChanges()
+
+```ts
+static subscribeToTextChanges(object: RealIBoardObject, callback: () => void): () => void;
+```
+
+Listens for text edits on the underlying Fabric object.
+
+For a container, also listens to every object inside it, and checks every 2 seconds whether objects were added,
+removed, or reordered; such a change also calls the callback.
+
+#### Parameters
+
+| Parameter  | Type                                                    | Description                           |
+| ---------- | ------------------------------------------------------- | ------------------------------------- |
+| `object`   | [`RealIBoardObject`](../interfaces/RealIBoardObject.md) | Linked board object.                  |
+| `callback` | () => `void`                                            | Function to call for each edit event. |
+
+#### Returns
+
+A function that removes the listeners, or undefined if the object cannot be observed.
+
+() => `void`

@@ -181,7 +181,7 @@ Gets the settings dialog options for configuring the list.
 
 ##### Returns
 
-`FormlyFieldConfig`\<`FormlyFieldProps` & \{
+`FormlyFieldConfig`\<[`FormlyFieldProps`](../type-aliases/FormlyFieldProps.md) & \{
 \[`p`: `string`\]: `any`;
 \}\>[]
 
